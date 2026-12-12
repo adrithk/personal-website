@@ -688,10 +688,10 @@ section {
   pointer-events: none;
 }
 .lidar-hint.on {
-  opacity: 0.8;
+  opacity: 0.68;
 }
 .lidar-hint.on.used {
-  opacity: 0.6;
+  opacity: 0.5;
 }
 .lidar-hint.on.blocked {
   opacity: 0;

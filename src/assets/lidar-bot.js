@@ -39,7 +39,7 @@
   const hintEl = document.createElement("p");
   hintEl.className = "lidar-hint";
   hintEl.setAttribute("aria-hidden", "true");
-  hintEl.innerHTML = "click anywhere to deploy<br>an autonomous vehicle"; // two short lines, so it fits beside the page column
+  hintEl.textContent = "click on the screen!";
   document.body.appendChild(hintEl);
   const ctx = canvas.getContext("2d");
   let W = 0,
