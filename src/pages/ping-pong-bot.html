@@ -1,0 +1,109 @@
+<main id="main" tabindex="-1" class="project-main">
+  <a class="back" href="/projects/">← All projects</a>
+  <header class="project-header">
+    <p class="eyebrow">{{number}} / Robotics &amp; computer vision</p>
+    <h1>{{title}}</h1>
+    <p class="project-lede">
+      See the ball, predict the contact, make the return. A compact table-tennis robot, starting with a
+      deliberately small playing zone.
+    </p>
+    <div class="project-status">
+      <span class="project-status-badge">Design phase</span
+      ><span>In progress · System design and feasibility</span>
+    </div>
+    <div class="project-meta">
+      <span class="tags"
+        >SO-101 · Stereo vision · Ball tracking · Trajectory prediction · Robot control</span
+      >
+    </div>
+  </header>
+  <div class="project-body">
+    <figure class="project-study">
+      <span class="figure-label">Study / a controlled first return</span>
+      {{diagram:bot-study}}
+      <figcaption>
+        Proposed bench layout: two fixed views, slow low-spin feeds, and a lightweight paddle working
+        inside a measured reach envelope. Concept schematic.
+      </figcaption>
+    </figure>
+
+    <h2>A first return, within reach.</h2>
+    <p>
+      I’m exploring a table-tennis robot around an SO-101 arm and a simpler camera setup. The first goal
+      is a repeatable return from a slow, controlled feed into a small hitting zone.
+    </p>
+    <p>
+      The design work brings together camera placement, 3D ball tracking, flight prediction, and arm
+      timing. The practical question is whether the arm, with a paddle attached, can reach the predicted
+      contact point before the ball arrives.
+    </p>
+    <dl class="project-facts" aria-label="Proposed hardware setup">
+      <div>
+        <dt>Cameras</dt>
+        <dd>02</dd>
+      </div>
+      <div>
+        <dt>Camera rate</dt>
+        <dd>60 / 120<small>fps options</small></dd>
+      </div>
+      <div>
+        <dt>Robot arm</dt>
+        <dd>SO-101</dd>
+      </div>
+    </dl>
+    <p class="facts-note">
+      Proposed setup options. Camera selection, calibration, paddle-loaded speed, and end-to-end timing
+      are still to be validated.
+    </p>
+
+    <h2>The proposed sensing-to-motion loop</h2>
+    <div class="diagram">
+      <span class="figure-label">Architecture / predictive control first</span>
+      <div class="flow">
+        <div class="flow-node">Observe<small>Timestamp two camera views</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node">Estimate<small>3D position and velocity</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node">Predict<small>Contact point and arrival time</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node">Return<small>Reach, swing, recover</small></div>
+      </div>
+      <p class="diagram-note">
+        Calibration puts the cameras, table, and racket in the same coordinate frame. Timing measurements
+        determine how early a swing must begin.
+      </p>
+    </div>
+
+    <h2>Design work so far</h2>
+    <ul>
+      <li>
+        <strong>A focused physical layout.</strong> Two fixed cameras watch overlapping views of the
+        incoming flight and hitting zone, with the arm clamped beside the table and a lightweight paddle
+        mount.
+      </li>
+      <li>
+        <strong>A predictive controller to build first.</strong> Detect and triangulate the ball,
+        estimate its motion, and select a reachable interception with enough time for a restricted swing
+        and recovery.
+      </li>
+      <li>
+        <strong>A path toward learned control.</strong> A later simulator could combine measured arm
+        response with ball and contact dynamics before exploring a learned return policy.
+      </li>
+    </ul>
+    <div class="callout">
+      <p>
+        <strong>Current stage.</strong> This is a system design and feasibility project. The physical
+        setup, tracking software, controller, and successful returns are still planned.
+      </p>
+    </div>
+
+    <h2>What comes next</h2>
+    <p>
+      Measure the paddle-loaded arm’s reach and motion, calibrate the cameras, and record sensing and
+      actuation delays. Use those measurements to choose a feasible feed speed, then work toward one
+      repeatable return before expanding the playing zone or training a policy.
+    </p>
+  </div>
+  {{navigation}}
+</main>

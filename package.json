@@ -1,0 +1,14 @@
+{
+  "name": "adrith-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node build.js && node serve.js",
+    "test": "node test.js"
+  },
+  "devDependencies": {
+    "axe-core": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.0.tgz",
+    "sharp": "^0.34.5"
+  }
+}

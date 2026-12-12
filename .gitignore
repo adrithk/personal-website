@@ -7,3 +7,8 @@
 
 # Local design proposals are separate from the published site.
 /previews/
+
+# Static site dependencies and generated output
+/node_modules/
+/dist/
+/screens/

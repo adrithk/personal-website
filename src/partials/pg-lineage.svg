@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 240" fill="none" role="img" aria-labelledby="pg-lineage-title pg-lineage-desc">
+<title id="pg-lineage-title">Checkpoints from one base model</title>
+<desc id="pg-lineage-desc">Qwen's Instruct model was post-trained by Qwen from the base model B0. My first SFT run, S1, trained B0 on one dataset and scored 28.0 on HumanEval+. The main track trained S2 from B0 on curated data (34.1), continued it into S3 with wider data (50.6), and finished with GRPO reinforcement learning (54.3), which is PythonGPT. Qwen Instruct scores 54.9.</desc>
+<g stroke="currentColor" stroke-width="1.3">
+<rect x="20" y="120" width="100" height="46" rx="4" fill="var(--paper)"/>
+<path d="M120 143c25 0 25-80 50-80" opacity=".45"/><path d="m163 58 7 5-7 5" opacity=".45"/>
+<rect x="170" y="40" width="100" height="46" rx="4" fill="var(--paper)" opacity=".6"/>
+<path d="M120 143h44m-1-5 7 5-7 5" opacity=".65"/>
+<rect x="170" y="120" width="100" height="46" rx="4" fill="var(--wash-purple)"/>
+<path d="M270 143h44m-1-5 7 5-7 5" opacity=".65"/>
+<rect x="320" y="120" width="100" height="46" rx="4" fill="var(--wash-purple)"/>
+<path d="M420 143h44m-1-5 7 5-7 5" opacity=".65"/>
+<rect x="470" y="120" width="100" height="46" rx="4" fill="var(--wash-purple)"/>
+<path d="M570 143h25" opacity=".65"/>
+<circle cx="612" cy="143" r="17"/><path d="m604 143 5 5 11-11"/>
+</g>
+<g font-family="var(--mono)" font-size="13" text-anchor="middle" fill="var(--ink)">
+<text x="70" y="140">B0 · base</text>
+<text x="220" y="60" opacity=".75">S1 · SFT</text>
+<text x="220" y="140">S2 · SFT</text><text x="370" y="140">S3 · SFT</text><text x="520" y="140">GRPO · RL</text>
+</g>
+<g font-family="var(--mono)" font-size="11" text-anchor="middle" fill="var(--muted)">
+<text x="70" y="157">9.1</text><text x="220" y="77">28.0</text><text x="220" y="157">34.1</text><text x="370" y="157">50.6</text><text x="520" y="157" fill="var(--accent)">54.3</text>
+<text x="612" y="186">PythonGPT</text>
+</g>
+<g font-family="var(--mono)" font-size="11" fill="var(--muted)">
+<text x="20" y="24">01 / BASE</text><text x="170" y="24">02 / FIRST SFT</text><text x="170" y="108">03 / MAIN TRACK</text>
+</g>
+<g stroke="currentColor" stroke-width="1.3" opacity=".5" stroke-dasharray="3 5"><path d="M70 166v30"/><rect x="20" y="196" width="100" height="30" rx="4"/></g>
+<text x="70" y="215" font-family="var(--mono)" font-size="11" fill="var(--muted)" text-anchor="middle">Qwen Instruct</text>
+<text x="132" y="215" font-family="var(--mono)" font-size="11" fill="var(--muted)">54.9</text>
+</svg>

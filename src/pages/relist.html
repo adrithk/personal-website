@@ -1,0 +1,113 @@
+<main id="main" tabindex="-1" class="project-main">
+  <a class="back" href="/projects/">← All projects</a>
+  <header class="project-header">
+    <p class="eyebrow">{{number}} / Applied AI & software</p>
+    <h1>{{title}}</h1>
+    <p class="project-lede">
+      Turning clothing photos into evidence-aware resale listings, with human review built into the
+      workflow.
+    </p>
+    <div class="project-meta">
+      <span class="tags"
+        >Python · FastAPI · OpenCV · OpenAI API · Next.js · TypeScript · Cloudinary</span
+      >
+      <div class="socials">
+        <a href="https://github.com/adrithk/Resale-Automator"
+          ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.103.769-.244.769-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.79-1.508-3.79-1.508-.512-1.3-1.25-1.646-1.25-1.646-1.022-.699.078-.685.078-.685 1.13.079 1.724 1.16 1.724 1.16 1.005 1.722 2.638 1.225 3.28.937.103-.728.393-1.225.715-1.507-2.5-.285-5.128-1.25-5.128-5.566 0-1.23.44-2.232 1.16-3.02-.116-.284-.503-1.43.11-2.98 0 0 .946-.303 3.095 1.153a10.79 10.79 0 0 1 5.635 0c2.148-1.456 3.093-1.154 3.093-1.154.614 1.55.228 2.697.112 2.981.722.788 1.158 1.79 1.158 3.02 0 4.328-2.632 5.278-5.14 5.557.404.35.766 1.042.766 2.1 0 1.516-.014 2.739-.014 3.111 0 .3.203.65.774.54A11.252 11.252 0 0 0 12 .75Z"
+            /></svg
+          ><span>GitHub</span></a
+        ><a
+          href="https://github.com/adrithk/Resale-Automator/releases/download/demo-2026-09-03/relist-demo.mp4"
+          >Demo</a
+        >
+      </div>
+    </div>
+  </header>
+  <div class="project-body">
+    <div class="diagram">
+      <span class="figure-label">Workflow / a deliberate review step</span>
+      <div class="flow">
+        <div class="flow-node">Photos<small>Garment views + readable tag</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node">Analyze & validate<small>Facts, evidence, uncertainty</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node">Human review<small>Edit, approve, save</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node">Export<small>Depop-compatible CSV</small></div>
+      </div>
+    </div>
+
+    <h2>Useful AI needs a review step.</h2>
+    <p>
+      Relist turns clothing and tag photos into structured listing facts, editable descriptions, and a
+      suggested price. I built it to make the repetitive parts of resale listing easier while keeping
+      uncertain details visible and the final decision with the seller.
+    </p>
+    <p>
+      A Next.js interface handles photo intake and review. Behind it, a Python and FastAPI pipeline
+      checks image quality, calls the OpenAI Responses API, validates the proposed facts, and prepares
+      the approved listing for export.
+    </p>
+
+    <h2>What I built</h2>
+    <ul>
+      <li>
+        <strong>Evidence-aware extraction.</strong> Model-proposed facts include confidence and photo
+        provenance. Validation blocks unreadable tags and preserves unknown or conflicting details for
+        review.
+      </li>
+      <li>
+        <strong>Deterministic marketplace mapping.</strong> Category is resolved before size. Versioned
+        vocabularies map fields to Depop values, including jeans waist/inseam parsing and brand aliases.
+      </li>
+      <li>
+        <strong>A review and approval interface.</strong> Sellers can edit facts, listing text, and
+        price. Edits pass validation again before approval and local saving.
+      </li>
+      <li>
+        <strong>Repeatable export.</strong> Approved photos are hosted on Cloudinary with content-derived
+        IDs and caching. The export preserves the required leading rows of Depop’s version-6 CSV
+        template.
+      </li>
+    </ul>
+
+    <h2>Separate prediction from validation.</h2>
+    <p>
+      Image analysis, fact checking, listing text, and model-assisted pricing have separate
+      responsibilities. The model suggests; deterministic checks decide whether those suggestions are
+      valid enough to move into review. Provider requests use strict structured outputs and bounded
+      retries.
+    </p>
+    <div class="callout">
+      <p>
+        <strong>The workflow ends at export.</strong> Relist produces a CSV for manual import into
+        Depop’s Selling Hub. It does not publish listings automatically. Prices are model suggestions,
+        rather than researched marketplace averages.
+      </p>
+    </div>
+
+    <h2>Demo & verification</h2>
+    <p class="links-note">
+      <a
+        href="https://github.com/adrithk/Resale-Automator/releases/download/demo-2026-09-03/relist-demo.mp4"
+        >Watch the one-minute demo</a
+      >
+      to see photo intake, review, and CSV export. The app runs locally; the recording can be viewed
+      without configuring the app.
+    </p>
+    <p>
+      The repository documents 150 passing offline tests covering photo handling, fact validation,
+      pricing, saving, and export, along with a successful frontend production build. Provider responses
+      were simulated for those tests; they do not establish live model accuracy or speed.
+    </p>
+    <p class="links-note">
+      Read the
+      <a href="https://github.com/adrithk/Resale-Automator"
+        >implementation, setup instructions, and project tradeoffs on GitHub</a
+      >.
+    </p>
+  </div>
+  {{navigation}}
+</main>
