@@ -51,7 +51,7 @@ for (const [key, page] of [...Object.entries(pages), ...projects.map((p) => [p.s
   const visible = !["404", "resume"].includes(key);
   if (visible) sitemap.push(url);
   const title = home
-    ? "Adrith Kurlagunda — UCLA · Machine Learning &amp; Robotics"
+    ? "Adrith Kurlagunda — CS at UCLA"
     : page.title + " — Adrith Kurlagunda";
   const image = origin + "/assets/share-" + key + ".png";
   await share(page.title, key, out + "/assets/");
