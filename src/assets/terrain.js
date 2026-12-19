@@ -13,18 +13,6 @@
 (() => {
   const canvas = document.querySelector(".terrain-canvas");
   if (!canvas || !canvas.getContext) return;
-  // The backdrop's placement is also set here, so the page layout never depends on a stylesheet the browser
-  // may still have cached from before the canvas existed.
-  Object.assign(canvas.style, {
-    position: "fixed",
-    top: "0",
-    left: "0",
-    width: "100%",
-    height: "100vh",
-    zIndex: "-1",
-    pointerEvents: "none",
-    display: "block",
-  });
   const ctx = canvas.getContext("2d");
   const cache = document.createElement("canvas");
   const cctx = cache.getContext("2d");
@@ -32,7 +20,7 @@
   const PAPER = "#101010";
   let W = 0,
     H = 0,
-    VH = innerHeight,
+    phone = false,
     DPR = 1;
 
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -181,6 +169,9 @@
     ].map((el) => {
       const r = el.getBoundingClientRect(),
         top = r.top + scrollY;
+      // The arm drawing occupies only the middle of its square canvas.
+      if (phone && el.classList.contains("hero-art"))
+        return { l: r.left + 16, r: r.right - 16, t: top + r.height * 0.3, b: top + r.height * 0.83 };
       return { l: r.left - 24, r: r.right + 24, t: top - 18, b: top + r.height + 18 };
     });
     // The spawn-in spreads from a point on the ground in the middle distance, right of the copy.
@@ -207,7 +198,7 @@
             near,
             Math.hypot(Math.max(b.l - tmp[0], 0, tmp[0] - b.r), Math.max(b.t - tmp[1], 0, tmp[1] - b.b)),
           );
-        const textFade = 0.5 + 0.5 * smooth(0, 90, near);
+        const textFade = phone ? 0.34 + 0.96 * smooth(0, 48, near) : 0.5 + 0.5 * smooth(0, 90, near);
         // every dot keeps some light, shadow sides just dimmer; kept quiet overall and faded behind the text
         baseA[k] = (0.24 + 0.47 * Math.pow(lit, 1.1)) * textFade;
         glowA[k] = 0.35 * textFade;
@@ -216,7 +207,7 @@
       }
       const d = depthAt(a0 + (rowLen[j] >> 1), j);
       rowFog[j] = clamp01(2.7 - d * 0.3);
-      rowSize[j] = Math.min(MAX_SIZE, Math.max(3, 12 / d)); // sprite size; the bright core is about a third
+      rowSize[j] = Math.min(MAX_SIZE, Math.max(3, (phone ? 10 : 12) / d)); // sprite size; the bright core is about a third
     }
     spawnEnd = lastAppear + 0.4;
     cull(total);
@@ -420,7 +411,7 @@
         if (a < 0.03) continue;
         const u = clamp01(hts[k] / 1.9 - 0.05 + 0.12 * Math.sin(tc * 0.15 + wx[k] * 0.35));
         c.globalAlpha = Math.min(0.95, a);
-        const tint = Math.round(smooth(VH * 0.6, VH * 1.05, y) * (TINTS - 1));
+        const tint = Math.round(smooth(H * (phone ? 0.8 : 0.6), H * 1.05, y) * (TINTS - 1));
         c.drawImage(sprites[tint][Math.round(u * (SHADES - 1))], x - half, y - half, size, size);
         if (y + half > lowest) lowest = y + half;
       }
@@ -433,7 +424,7 @@
   addEventListener(
     "pointermove",
     (e) => {
-      if (reduce) return;
+      if (reduce || e.pointerType === "touch") return;
       if (mouse.sx < -1e3) {
         mouse.sx = e.clientX;
         mouse.sy = e.clientY;
@@ -448,7 +439,7 @@
     mouse.x = mouse.y = -1e4;
     wake();
   });
-  // Touch has no 'leave': when the finger lifts, the dots settle back.
+  // Reset the hover effect when a pen lifts.
   const lift = (e) => {
     if (e.pointerType !== "mouse") {
       mouse.x = mouse.y = -1e4;
@@ -487,7 +478,7 @@
   // The canvas is behind the page, so clicks come from the window; links and buttons keep their own clicks.
   addEventListener("click", (e) => {
     if (reduce || !built || motion.interactive(e) || fadeOut < 0.4) return;
-    const cy_ = e.clientY + scrollY * DRIFT; // the canvas has drifted up by this much
+    const cy_ = e.clientY + scrollOffset(); // the canvas has drifted up by this much
     const p = below(e.clientX, cy_);
     if (!p) return;
     if (balls.length > 6) balls.shift();
@@ -615,7 +606,8 @@
   };
 
   // ---- Frame loop ----
-  const DRIFT = 0.3; // the backdrop moves up at 30% of the scroll speed while it fades
+  // Phones scroll the canvas with the document. The fixed desktop layer drifts more slowly.
+  const scrollOffset = () => scrollY * (phone ? 1 : 0.3);
   const CACHE_EVERY = 1; // seconds between redraws of the still terrain (for the slow colour drift)
   let t = 0,
     last = 0,
@@ -650,14 +642,14 @@
     if (mouse.on < 0.005 && !present) mouse.on = 0;
     if (present) {
       mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 9);
-      mouse.sy += (mouse.y + scrollY * DRIFT - mouse.sy) * Math.min(1, dt * 9);
+      mouse.sy += (mouse.y + scrollOffset() - mouse.sy) * Math.min(1, dt * 9);
     }
     showHint();
 
     // Scroll: drift up and fade out. Styles are written only when they change.
-    fadeOut = 1 - smooth(0, VH * 0.6, scrollY);
+    fadeOut = 1 - smooth(0, H * (phone ? 0.48 : 0.6), scrollY);
     const opacity = fadeOut.toFixed(3),
-      shift = `translate3d(0,${(-scrollY * DRIFT).toFixed(1)}px,0)`;
+      shift = phone ? "" : `translate3d(0,${(-scrollOffset()).toFixed(1)}px,0)`;
     if (opacity !== lastOpacity) {
       lastOpacity = opacity;
       canvas.style.opacity = opacity;
@@ -669,6 +661,9 @@
     }
     if (fadeOut <= 0) return; // out of sight: sleep until a scroll brings it back
 
+    // Resizing clears the bitmap. Only do it in the frame that will repaint it.
+    if (canvas.width !== cache.width) canvas.width = cache.width;
+    if (canvas.height !== cache.height) canvas.height = cache.height;
     const since = reduce ? 99 : t - born;
     const spawning = since < spawnEnd;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -729,7 +724,7 @@
 
     // Keep animating while anything moves; otherwise sleep until an event, or the next colour-drift redraw.
     const settling = present
-      ? Math.abs(mouse.x - mouse.sx) + Math.abs(mouse.y + scrollY * DRIFT - mouse.sy) > 0.1 ||
+      ? Math.abs(mouse.x - mouse.sx) + Math.abs(mouse.y + scrollOffset() - mouse.sy) > 0.1 ||
         mouse.on < 0.99
       : mouse.on > 0;
     const busy =
@@ -743,15 +738,17 @@
   const resize = () => {
     DPR = motion.scale;
     W = document.documentElement.clientWidth;
-    VH = innerHeight;
-    H = canvas.clientHeight || VH;
-    if (!W || !VH) return; // not laid out yet (e.g. a hidden tab); the next resize builds it
+    // Measure the stable CSS viewport, not the changing height of the browser toolbar.
+    H = canvas.clientHeight;
+    if (!W || !H) return; // not laid out yet (e.g. a hidden tab); the next resize builds it
+    phone = W <= 560;
     SP = motion.budget ? 0.042 : W < 700 ? 0.032 : 0.024;
-    canvas.width = cache.width = Math.round(W * DPR);
-    canvas.height = cache.height = Math.round(H * DPR);
-    f = Math.max(W * 0.7, VH * 1.05);
+    cache.width = Math.round(W * DPR);
+    cache.height = Math.round(H * DPR);
+    // Frame the whole range below the stacked introduction on narrow screens.
+    f = phone ? Math.max(W * 0.85, H * 0.42) : Math.max(W * 0.7, H * 1.05);
     cx = W * 0.5;
-    cy = VH * 0.66;
+    cy = H * (phone ? 0.8 : 0.66);
     build();
     makeSprites();
     cacheT = -1;
@@ -770,7 +767,6 @@
       pending = 0;
       if (
         W !== document.documentElement.clientWidth ||
-        VH !== innerHeight ||
         H !== canvas.clientHeight ||
         DPR !== motion.scale
       )

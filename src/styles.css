@@ -241,6 +241,9 @@ section {
   color: var(--muted);
 }
 
+.hero .socials {
+  margin-top: 16px;
+}
 .socials {
   display: flex;
   flex-wrap: wrap;
@@ -610,6 +613,7 @@ section {
   left: 0;
   width: 100%;
   height: 100vh;
+  height: 100svh; /* Stay aligned with the hero as the mobile browser toolbar retracts. */
   z-index: -1;
   pointer-events: none;
   display: block;
@@ -1116,48 +1120,85 @@ section {
 }
 
 @media (max-width: 560px) {
+  :root {
+    --font-size-base: 16px;
+    scroll-padding-top: 70px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   .shell {
-    padding: 0 23px;
+    padding: 0 clamp(18px, 6vw, 30px);
   }
   .home-page {
-    --home-header-height: 68px;
+    --home-header-height: 58px;
   }
   .site-header {
-    padding: 23px 0 20px;
-  }
-  .wordmark {
-    gap: 8px;
-  }
-  .nav {
-    gap: 17px;
+    padding: 18px 0;
   }
   .socials {
-    gap: 22px;
+    gap: 18px;
   }
 
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto;
-    column-gap: 0;
-    row-gap: 16px;
-    padding: 30px 0 18px;
+    grid-template-rows: auto auto 1fr;
+    gap: 0;
+    padding: clamp(20px, 12svh - 60px, 52px) 0 8px;
   }
   .hero .eyebrow {
-    font-size: 0.6875rem;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
   .hero h1 {
-    font-size: clamp(2.1875rem, 9.5vw, 2.6875rem);
-    max-width: 100%;
-    margin-bottom: 18px;
+    font-size: clamp(1.6875rem, 8.8vw, 2.5rem);
+    margin-bottom: 14px;
   }
-  .intro {
+  .hero .intro,
+  .hero-note {
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .hero .intro {
     font-size: 0.9375rem;
+    margin-bottom: 10px;
+  }
+  .hero-note {
+    font-size: 0.875rem;
+  }
+  .hero .socials {
+    justify-content: space-between;
+    gap: 4px;
+    max-width: 360px;
+    margin-top: 10px;
+  }
+  .hero .socials a {
+    gap: 6px;
+  }
+  /* Scroll with the introduction so dots never pass behind the project list. */
+  .terrain-canvas {
+    position: absolute;
+    will-change: opacity;
+    -webkit-mask-image: linear-gradient(black 84%, transparent 97%);
+    mask-image: linear-gradient(black 84%, transparent 97%);
+  }
+  .terrain-hint {
+    margin-top: 8px;
+    letter-spacing: 0;
   }
   .hero-art {
-    width: 165px;
+    width: min(72vw, 32svh);
     justify-self: center;
-    margin: 2px 0 0;
+    margin: -2svh 0;
+  }
+  .scroll-cue {
+    align-self: end;
+    flex-direction: row;
+    min-height: 44px;
+    font-size: 0.75rem;
+    color: var(--ink);
+    text-shadow: 0 1px 4px var(--paper);
+  }
+  .scroll-cue::after {
+    display: none;
   }
 
   .home-page .section-heading h2 {
@@ -1166,15 +1207,9 @@ section {
   .broader-interests {
     padding-top: 32px;
   }
-  .broader-copy p {
-    font-size: 0.875rem;
-  }
   .personal,
   .home-page #work {
     padding-top: 44px;
-  }
-  .personal p {
-    font-size: 0.875rem;
   }
   .interest-feature {
     grid-template-columns: 1fr;
@@ -1183,18 +1218,6 @@ section {
   }
   .coffee-gallery {
     max-width: 400px;
-  }
-
-  .project-row {
-    grid-template-columns: 20px minmax(0, 1fr);
-    gap: 12px;
-    padding: 20px 0;
-  }
-  .project-row :is(h2, h3) {
-    font-size: 1.5625rem;
-  }
-  .project-row p {
-    font-size: 0.875rem;
   }
 
   .contact {
@@ -1239,7 +1262,7 @@ section {
   }
   .project-body p,
   .project-body li {
-    font-size: 0.875rem;
+    line-height: 1.7;
   }
   .project-body h2 {
     font-size: 1.625rem;
@@ -1283,22 +1306,6 @@ section {
   }
   .resume-heading {
     align-items: end;
-  }
-}
-
-@media (max-width: 560px) and (max-height: 740px) {
-  .hero {
-    padding-top: 18px;
-    row-gap: 10px;
-  }
-  .hero .socials {
-    margin-top: 16px;
-  }
-  .hero-art {
-    width: 90px;
-  }
-  .scroll-cue::after {
-    height: 16px;
   }
 }
 
@@ -1370,11 +1377,9 @@ button {
 .hero .intro {
   max-width: 550px;
 }
-.hero .socials {
-  margin-top: 16px;
-}
+
 .terrain-hint {
-  font-size: 0.66rem;
+  font-size: max(11px, 0.66rem);
 }
 .terrain-hint-dot {
   animation: none;
@@ -1584,22 +1589,6 @@ dialog button {
   .nav {
     gap: 13px;
   }
-  .hero .socials {
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .hero-copy {
-    min-width: 0;
-  }
-  .hero-art {
-    margin: -12px 0;
-  }
-  .terrain-hint {
-    margin-top: 6px;
-  }
-  .hero {
-    row-gap: 8px;
-  }
   .project-row {
     grid-template-columns: minmax(0, 1fr) 84px;
     gap: 12px;
@@ -1649,9 +1638,8 @@ dialog button {
   }
 }
 @media (max-width: 355px) {
-  .hero .socials {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .hero .socials a {
+    gap: 4px;
   }
   .wordmark {
     font-size: 0.78rem;

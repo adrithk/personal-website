@@ -1,12 +1,14 @@
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { once } from "node:events";
 import { serve } from "./serve.js";
 import { projects, href } from "./components.js";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const url = "http://127.0.0.1:4179";
-const server = serve();
+const server = serve("dist", 0);
+await once(server, "listening");
+const url = "http://127.0.0.1:" + server.address().port;
 const browser = await chromium.launch({ channel: process.env.CI ? undefined : "chrome" });
 const errors = new Set();
 try {
@@ -126,6 +128,26 @@ try {
   await touch.goto(url);
   await touch.evaluate(() => document.fonts.ready);
   assert.equal(await touch.locator(".lidar-canvas").count(), 0);
+  await touch.waitForSelector(".terrain-hint.on");
+  assert((await touch.locator(".arm-canvas").boundingBox()).width >= 180);
+  assert((await touch.locator(".hero .socials").boundingBox()).height <= 45);
+  const fade = await touch.locator(".terrain-canvas").evaluate(async (canvas) => {
+    const frames = [];
+    const nextFrame = () => new Promise(requestAnimationFrame);
+    for (const top of [0, 80, 160, 240, 320, 0]) {
+      scrollTo({ top, behavior: "instant" });
+      await nextFrame();
+      await nextFrame();
+      frames.push(Number(getComputedStyle(canvas).opacity));
+      if (canvas.getBoundingClientRect().bottom > document.querySelector("#work").getBoundingClientRect().top + 1)
+        throw Error("Terrain overlaps selected work");
+    }
+    return frames;
+  });
+  assert.equal(fade[0], 1);
+  assert(fade.slice(1, 5).every((value, i) => value < fade[i]));
+  assert.equal(fade[4], 0);
+  assert.equal(fade[5], 1);
   await touch.tap(".scroll-cue");
   await touch.waitForTimeout(900);
   await touch.tap(".project-row h3 a");
