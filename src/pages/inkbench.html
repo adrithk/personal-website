@@ -1,0 +1,42 @@
+<main id="main" tabindex="-1" class="project-main">
+  <a class="back" href="/projects/">← All projects</a>
+  <header class="project-header">
+    <p class="eyebrow">{{number}} / LLM inference</p>
+    <h1>{{title}}</h1>
+    <p class="project-lede">
+      I built Inkbench to see how fast I could run Inkling 2 Mini on my fanless M5 MacBook Air
+      with 16 GB of memory. I also built a terminal coding agent that uses the model locally
+      to read files, suggest edits, and run tests.
+    </p>
+    <div class="results" role="group" aria-label="Average decoding speed">
+      <div>Interactive use<strong>55.20</strong>tokens per second</div>
+      <div>19.5-minute run<strong>36.61</strong>tokens per second</div>
+    </div>
+    <div class="project-meta"><span class="tags">Apple M5 · Metal · Speculative decoding</span></div>
+  </header>
+  <div class="project-body">
+    <h2>Where the speedup came from</h2>
+    <p>
+      I started with LookAtMyQuant’s serial decoder, which generates one token at a time.
+      Repacking the model weights and optimizing the Metal kernels for the M5 brought that
+      speed from 17.97 to 31.01 tokens per second.
+    </p>
+    <p>
+      To go faster, I used speculative decoding. A draft model proposes several tokens,
+      and Inkling checks them in one pass. Checking too many guesses can waste time, so I
+      built a scheduler that adjusts how many to check as the laptop heats up.
+    </p>
+    <h2>How it held up over time</h2>
+    <p>
+      Inkbench averaged 55.20 tokens per second while the laptop was cool. To measure sustained
+      speed, I ran 36 held-out prompts twice each without a break. Over the full 19.5 minutes,
+      Inkbench averaged 36.61 tokens per second, 2.04 times the original decoder’s speed.
+    </p>
+    <p>
+      I also checked whether speculative decoding changed any answers. Across all 72 comparisons,
+      it produced exactly the same tokens as serial decoding with the repacked weights.
+    </p>
+    <p><a href="https://github.com/adrithk/inferenceoptimization">View the code and benchmarks on GitHub ↗</a></p>
+  </div>
+  {{navigation}}
+</main>

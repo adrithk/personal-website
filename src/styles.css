@@ -911,13 +911,6 @@ section {
   margin: 15px 0 0 !important;
   text-align: center;
 }
-.solar-diagram {
-  width: 100%;
-  height: auto;
-  max-height: 310px;
-  color: var(--accent);
-  margin: auto;
-}
 
 .callout {
   border-left: 2px solid var(--burgundy-edge);
@@ -1269,9 +1262,6 @@ section {
     transform: rotate(90deg);
     line-height: 1.2;
   }
-  .solar-diagram {
-    min-height: 180px;
-  }
   .project-study {
     padding: 18px 14px;
   }
@@ -1340,7 +1330,6 @@ section {
 .nav a {
   color: var(--ink);
 }
-.patent,
 .pg-links a {
   color: var(--accent);
 }

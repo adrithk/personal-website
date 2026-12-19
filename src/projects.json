@@ -9,6 +9,15 @@
     "tags": "Machine learning · Python / PyTorch / GRPO"
   },
   {
+    "slug": "inkbench",
+    "title": "Inkbench",
+    "description": "Inkbench runs Inkling 2 Mini locally on a 16 GB M5 MacBook Air, averaging 55 tokens per second in interactive use and 36.61 over a 19.5-minute test.",
+    "featured": true,
+    "status": "",
+    "summary": "I optimized Inkling 2 Mini for my M5 MacBook Air. It averaged 55 tokens per second in interactive use and ran twice as fast as the original decoder in a 19.5-minute test.",
+    "tags": "LLM inference · Apple silicon / Metal"
+  },
+  {
     "slug": "autonomous-mapping-robot",
     "title": "Autonomous indoor mapping robot",
     "description": "Building a robot that can turn laser scans into a map, localize itself, and navigate to a destination.",
@@ -25,15 +34,6 @@
     "status": "",
     "summary": "A photo-to-listing workflow that analyzes clothing images, validates facts against the available evidence, and keeps uncertain details visible for human review. Approved listings export to a Depop-compatible CSV.",
     "tags": "Applied AI · Python / FastAPI / Next.js"
-  },
-  {
-    "slug": "solar-water-purification",
-    "title": "Patented solar water purification system",
-    "description": "Adrith Kurlagunda’s patented solar water purification system, combining a collapsible Fresnel-lens dome with temperature-controlled flow. U.S. Patent US12528717B1.",
-    "featured": true,
-    "status": "",
-    "summary": "I designed and prototyped a portable Fresnel-lens system with temperature-controlled flow and wrote the patent application through grant.",
-    "tags": "Hardware · <a href=\"https://patents.google.com/patent/US12528717B1/en\">U.S. Patent US12528717B1</a>"
   },
   {
     "slug": "ping-pong-bot",

@@ -19,12 +19,8 @@ const mini = {
     '<path d="M20 19h110" stroke-dasharray="3 4" stroke="#d59699"/>',
   relist:
     '<rect x="15" y="16" width="120" height="74" rx="5"/><path d="M15 29h120M25 22h3m4 0h3m4 0h3M34 41l-10 9 6 8 6-4v22h23V54l6 4 6-8-11-9h-7q-6 11-12 0zM81 42h41M81 50h30M81 58h34"/><rect x="81" y="67" width="39" height="10" fill="currentColor" opacity=".5"/>',
-  "solar-water-purification":
-    '<g transform="translate(0 6) scale(.38)">' +
-    partial("solar.svg")
-      .match(/<g stroke=.*?<\/g>/s)[0]
-      .replace("1.4", "3") +
-    "</g>",
+  inkbench:
+    '<path d="M19 18v71h115" opacity=".5"/><path d="M23 72l19-7 18 3 21-6 23 5 26-3" opacity=".55"/><path d="M23 69l19-28 18 3 21-16 23 6 26-8"/>',
   "ping-pong-bot":
     '<g transform="translate(-13 19) scale(.25)">' +
     partial("bot-study.svg")
@@ -67,12 +63,6 @@ const steps = {
     ["First run", "B0 → S1 · 28.0%"],
     ["Main run", "B0 → S2 · 34.1% → S3 · 50.6% → GRPO · 54.3%"],
     ["Reference", "B0 → Qwen Instruct · 54.9%"],
-  ],
-  solar: [
-    ["Water inlet", "Water enters the metal coil."],
-    ["Fresnel dome", "Concentrated sunlight heats the coil."],
-    ["Temperature sensor", "The controller reads the water temperature."],
-    ["Water outlet", "The solenoid valve opens at the set temperature."],
   ],
   "bot-study": [
     ["Two cameras", "Fixed views overlap above the table."],
